@@ -315,3 +315,18 @@
 		font-size: 0.9em;
 	}
 }
+
+/* Moved from inline styles */
+.task-sidebar-query-header {
+	cursor: pointer;
+}
+
+.task-sidebar-query-input {
+	width: 100%;
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+}
+
+.task-sidebar-help-text {
+	margin-bottom: 15px;
+}

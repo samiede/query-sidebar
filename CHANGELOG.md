@@ -5,6 +5,11 @@ All notable changes to the Query Sidebar plugin will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3]
+
+### Fixed
+- Address community review: do not detach leaves on unload, raise minAppVersion to 1.7.2, replace inline styles and innerHTML, use setHeading, simplify command names, tighten types
+
 ## [1.0.2]
 
 ### Fixed

@@ -15,8 +15,6 @@ export class TaskSidebarSettingTab extends PluginSettingTab {
 
 		containerEl.empty();
 
-		containerEl.createEl('h2', { text: 'Query Sidebar Settings' });
-
 		containerEl.createEl('p', {
 			text: 'Configure Dataview and Tasks plugin queries to display in the Query Sidebar.',
 			cls: 'setting-item-description'
@@ -106,9 +104,7 @@ export class TaskSidebarSettingTab extends PluginSettingTab {
 
 				text.inputEl.rows = 4;
 				text.inputEl.cols = 50;
-				text.inputEl.style.width = '100%';
-				text.inputEl.style.fontFamily = 'monospace';
-				text.inputEl.style.fontSize = '0.9em';
+				text.inputEl.addClass('task-sidebar-query-input');
 			});
 
 			// Add a divider
@@ -133,15 +129,18 @@ export class TaskSidebarSettingTab extends PluginSettingTab {
 				}));
 
 		// Help section
-		containerEl.createEl('h3', { text: 'Query Examples' });
+		new Setting(containerEl).setName('Query examples').setHeading();
 
 		const helpText = containerEl.createDiv({ cls: 'setting-item-description' });
-		helpText.style.marginBottom = '15px';
-		helpText.innerHTML = 'The plugin auto-detects query type. To force a specific type, prefix with <code>tasks:</code> or <code>dataview:</code>';
+		helpText.addClass('task-sidebar-help-text');
+		helpText.appendText('The plugin auto-detects query type. To force a specific type, prefix with ');
+		helpText.createEl('code', { text: 'tasks:' });
+		helpText.appendText(' or ');
+		helpText.createEl('code', { text: 'dataview:' });
 
 
 		// Dataview examples
-		containerEl.createEl('h4', { text: 'Dataview Queries', cls: 'setting-item-heading' });
+		new Setting(containerEl).setName('Dataview queries').setHeading();
 		const dataviewExamples = containerEl.createDiv({ cls: 'task-sidebar-examples' });
 		dataviewExamples.createEl('p', { text: 'Incomplete tasks:' });
 		dataviewExamples.createEl('pre', { text: 'TASK\nWHERE !completed' });
@@ -153,7 +152,7 @@ export class TaskSidebarSettingTab extends PluginSettingTab {
 		dataviewExamples.createEl('pre', { text: 'LIST\nFROM "folder"' });
 
 		// Tasks plugin examples
-		containerEl.createEl('h4', { text: 'Tasks Plugin Queries', cls: 'setting-item-heading' });
+		new Setting(containerEl).setName('Tasks plugin queries').setHeading();
 		const tasksExamples = containerEl.createDiv({ cls: 'task-sidebar-examples' });
 		tasksExamples.createEl('p', { text: 'Incomplete tasks (with explicit prefix):' });
 		tasksExamples.createEl('pre', { text: 'tasks:\nnot done\npath includes Daily Notes' });

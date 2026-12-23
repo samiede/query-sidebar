@@ -47,7 +47,7 @@ export class TaskSidebarView extends ItemView {
 		// Tear down observers from the previous render before rebuilding the view.
 		this.disconnectDateObservers();
 
-		const container = this.containerEl.children[1];
+		const container = this.containerEl.children[1] as HTMLElement;
 		container.empty();
 		container.addClass('task-sidebar-container');
 
@@ -78,16 +78,14 @@ export class TaskSidebarView extends ItemView {
 	 * Get Dataview API if available
 	 */
 	private getDataviewApi(): DataviewApi | null {
-		const dataviewPlugin = (this.app as any).plugins?.plugins?.dataview;
-		return dataviewPlugin?.api || null;
+		return this.app.plugins?.plugins?.dataview?.api ?? null;
 	}
 
 	/**
 	 * Get Tasks plugin if available
 	 */
-	private getTasksPlugin(): any | null {
-		const tasksPlugin = (this.app as any).plugins?.plugins?.['obsidian-tasks-plugin'];
-		return tasksPlugin || null;
+	private getTasksPlugin(): object | null {
+		return this.app.plugins?.plugins?.['obsidian-tasks-plugin'] ?? null;
 	}
 
 	/**
@@ -97,7 +95,7 @@ export class TaskSidebarView extends ItemView {
 		container: HTMLElement,
 		name: string,
 		query: string,
-		dataviewApi: DataviewApi
+		dataviewApi: DataviewApi | null
 	): Promise<void> {
 		// Create section for this query
 		const section = container.createDiv({ cls: 'task-sidebar-query-section' });
@@ -117,7 +115,6 @@ export class TaskSidebarView extends ItemView {
 		header.createSpan({ text: ' ' + name });
 
 		// Make header clickable
-		header.style.cursor = 'pointer';
 		header.addEventListener('click', () => {
 			this.toggleQueryCollapse(section, name, chevron);
 		});
@@ -236,18 +233,14 @@ export class TaskSidebarView extends ItemView {
 	 * Get collapse state for a query
 	 */
 	private getCollapseState(queryName: string): boolean {
-		const states = (this.plugin as any).collapseStates || {};
-		return states[queryName] || false;
+		return this.plugin.collapseStates[queryName] ?? false;
 	}
 
 	/**
 	 * Save collapse state for a query
 	 */
 	private saveCollapseState(queryName: string, isCollapsed: boolean): void {
-		if (!(this.plugin as any).collapseStates) {
-			(this.plugin as any).collapseStates = {};
-		}
-		(this.plugin as any).collapseStates[queryName] = isCollapsed;
+		this.plugin.collapseStates[queryName] = isCollapsed;
 	}
 
 	/**
@@ -284,7 +277,7 @@ export class TaskSidebarView extends ItemView {
 	private async executeDataviewQuery(
 		container: HTMLElement,
 		query: string,
-		dataviewApi: DataviewApi
+		dataviewApi: DataviewApi | null
 	): Promise<void> {
 		try {
 			// Get the current file path (use empty string if not in a file)
@@ -391,7 +384,7 @@ export class TaskSidebarView extends ItemView {
 
 			// Find the link to the source file
 			const linkEl = taskItem.querySelector('a.internal-link');
-			let filePath = linkEl?.getAttribute('data-href') || linkEl?.getAttribute('href');
+			let filePath = linkEl?.getAttribute('data-href') ?? linkEl?.getAttribute('href') ?? null;
 
 			// Clean up the file path if needed
 			if (filePath && !filePath.endsWith('.md')) {
@@ -410,11 +403,6 @@ export class TaskSidebarView extends ItemView {
 				e.stopPropagation();
 				await this.toggleTaskCompletion(filePath, taskLine, taskText, checkbox.checked);
 			});
-
-			// Ensure checkbox is visible and clickable
-			checkbox.style.display = 'inline-block';
-			checkbox.style.opacity = '1';
-			checkbox.style.pointerEvents = 'auto';
 		});
 	}
 
@@ -492,10 +480,11 @@ export class TaskSidebarView extends ItemView {
 	/**
 	 * Render error message
 	 */
-	private renderError(container: HTMLElement, error: any): void {
+	private renderError(container: HTMLElement, rawError: unknown): void {
+		const error = rawError instanceof Error ? rawError : new Error(String(rawError));
 		const errorEl = container.createDiv({ cls: 'task-sidebar-error' });
 		errorEl.createEl('strong', { text: 'Error: ' });
-		errorEl.createEl('span', { text: error.message || String(error) });
+		errorEl.createEl('span', { text: error.message });
 
 		// Add full error details for debugging
 		if (error.stack) {

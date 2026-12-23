@@ -5,6 +5,7 @@ import { TaskSidebarSettings, DEFAULT_SETTINGS } from './src/types';
 
 export default class TaskSidebarPlugin extends Plugin {
 	settings: TaskSidebarSettings;
+	collapseStates: Record<string, boolean> = {};
 
 	async onload() {
 		// Load settings
@@ -28,7 +29,7 @@ export default class TaskSidebarPlugin extends Plugin {
 		// Add command to toggle view
 		this.addCommand({
 			id: 'open-task-sidebar',
-			name: 'Open Query Sidebar',
+			name: 'Open sidebar',
 			callback: async () => {
 				await this.activateView();
 			}
@@ -37,7 +38,7 @@ export default class TaskSidebarPlugin extends Plugin {
 		// Add command to refresh view
 		this.addCommand({
 			id: 'refresh-task-sidebar',
-			name: 'Refresh Query Sidebar',
+			name: 'Refresh sidebar',
 			callback: () => {
 				this.refreshView();
 			}
@@ -48,34 +49,8 @@ export default class TaskSidebarPlugin extends Plugin {
 
 		// Activate view when layout is ready
 		this.app.workspace.onLayoutReady(() => {
-			this.activateView();
+			void this.activateView();
 		});
-	}
-
-	/**
-	 * Update the ribbon icon
-	 */
-	updateRibbonIcon(iconId: string): void {
-		if (this.ribbonIconEl) {
-			// Find the SVG icon element
-			const svgEl = this.ribbonIconEl.querySelector('svg');
-			if (svgEl) {
-				// Use Obsidian's setIcon to replace the icon
-				svgEl.remove();
-			}
-
-			// Set the new icon using Obsidian's setIcon API
-			const iconNode = this.ribbonIconEl;
-			(window as any).app?.setIcon?.(iconNode, iconId);
-		}
-
-		// Also update any open views
-		this.refreshView();
-	}
-
-	onunload() {
-		// Detach all leaves of this view type
-		this.app.workspace.detachLeavesOfType(VIEW_TYPE_TASK_SIDEBAR);
 	}
 
 	/**
@@ -105,7 +80,7 @@ export default class TaskSidebarPlugin extends Plugin {
 
 		// Reveal the leaf
 		if (leaf) {
-			workspace.revealLeaf(leaf);
+			await workspace.revealLeaf(leaf);
 		}
 	}
 
@@ -144,7 +119,7 @@ export default class TaskSidebarPlugin extends Plugin {
 	 * Load settings from data.json
 	 */
 	async loadSettings() {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData() as Partial<TaskSidebarSettings>);
 	}
 
 	/**

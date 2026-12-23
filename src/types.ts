@@ -63,6 +63,7 @@ declare module 'obsidian' {
 				dataview?: {
 					api?: DataviewApi;
 				};
+				'obsidian-tasks-plugin'?: object;
 			};
 		};
 	}
