@@ -18,6 +18,12 @@ Display configurable Dataview queries in a sidebar view.
 
 ## Installation
 
+### From the community plugins directory
+
+1. Open Settings → Community plugins → Browse
+2. Search for "Query Sidebar"
+3. Install and enable it
+
 ### Manual Installation
 
 1. Download the latest release
@@ -51,12 +57,12 @@ Display configurable Dataview queries in a sidebar view.
 ### Opening the Sidebar
 
 - Click the list icon in the left ribbon
-- Use the command palette: "Open Task Sidebar"
+- Use the command palette: "Query Sidebar: Open sidebar"
 - The sidebar will appear in the right sidebar area
 
 ### Configuring Queries
 
-1. Open Settings → Task Sidebar
+1. Open Settings → Query Sidebar
 2. Add a new query or edit existing ones
 3. For each query, provide:
    - **Name**: Display name for the query
@@ -107,7 +113,7 @@ dv.taskList(dv.pages().file.tasks.where(t => !t.completed))
 ### Project Structure
 
 ```
-ObsidianTaskSidebar/
+query-sidebar/
 ├── main.ts                    # Main plugin entry
 ├── src/
 │   ├── TaskSidebarView.ts    # Custom view implementation
