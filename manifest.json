@@ -1,9 +1,9 @@
 {
 	"id": "query-sidebar",
 	"name": "Query Sidebar",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "0.15.0",
-	"description": "Display configurable Dataview and Tasks plugin queries in a sidebar view",
+	"description": "Display configurable Dataview and Tasks plugin queries in a sidebar view.",
 	"author": "Sami Ede",
 	"authorUrl": "https://github.com/samiede",
 	"isDesktopOnly": false

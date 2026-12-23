@@ -1,4 +1,4 @@
-# Obsidian Task Sidebar
+# Query Sidebar
 
 Display configurable Dataview queries in a sidebar view.
 
