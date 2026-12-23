@@ -64,11 +64,11 @@
 
 /* Smooth collapse animation */
 .task-sidebar-query-section.is-collapsed .task-sidebar-query-results {
-	max-height: 0 !important;
-	opacity: 0 !important;
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
-	margin: 0 !important;
+	max-height: 0;
+	opacity: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	margin: 0;
 }
 
 .task-sidebar-query-results ul {
@@ -208,59 +208,58 @@
 }
 
 /* Make sure checkboxes are visible and clickable */
-.task-sidebar-query-results input[type="checkbox"],
-.task-sidebar-query-results .task-list-item-checkbox,
-.task-sidebar-query-results .dataview.task-list-item-checkbox,
-.task-sidebar-query-results li[data-task] input[type="checkbox"],
+.task-sidebar-container .task-sidebar-query-results input[type="checkbox"],
+.task-sidebar-container .task-sidebar-query-results .task-list-item-checkbox,
+.task-sidebar-container .task-sidebar-query-results .dataview.task-list-item-checkbox,
+.task-sidebar-container .task-sidebar-query-results li[data-task] input[type="checkbox"],
 .task-sidebar-container input[type="checkbox"] {
 	/* Force visibility */
-	opacity: 1 !important;
-	visibility: visible !important;
-	display: inline-block !important;
+	opacity: 1;
+	visibility: visible;
+	display: inline-block;
 
 	/* Size and spacing */
-	width: 16px !important;
-	height: 16px !important;
-	min-width: 16px !important;
-	min-height: 16px !important;
-	margin-right: 8px !important;
-	margin-left: 0 !important;
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	min-height: 16px;
+	margin-right: 8px;
+	margin-left: 0;
 
 	/* Positioning */
-	position: relative !important;
-	vertical-align: middle !important;
-	flex-shrink: 0 !important;
+	position: relative;
+	vertical-align: middle;
+	flex-shrink: 0;
 
 	/* Appearance */
-	appearance: auto !important;
-	-webkit-appearance: checkbox !important;
-	-moz-appearance: checkbox !important;
+	appearance: auto;
+	-webkit-appearance: checkbox;
+	-moz-appearance: checkbox;
 
 	/* Interaction */
-	pointer-events: auto !important;
-	cursor: pointer !important;
+	pointer-events: auto;
+	cursor: pointer;
 
 	/* Remove any transforms or filters */
-	transform: none !important;
-	filter: none !important;
-	clip-path: none !important;
+	transform: none;
+	filter: none;
 
 	/* Ensure it's not pushed off screen */
-	left: auto !important;
-	right: auto !important;
-	top: auto !important;
-	bottom: auto !important;
+	left: auto;
+	right: auto;
+	top: auto;
+	bottom: auto;
 }
 
 /* Override any Dataview hiding rules */
-.task-sidebar-query-results .dataview input[type="checkbox"] {
-	display: inline-block !important;
-	opacity: 1 !important;
+.task-sidebar-container .task-sidebar-query-results .dataview input[type="checkbox"] {
+	display: inline-block;
+	opacity: 1;
 }
 
 /* Force list item to show checkbox */
-.task-sidebar-query-results li.task-list-item::before {
-	display: none !important;
+.task-sidebar-container .task-sidebar-query-results li.task-list-item::before {
+	display: none;
 }
 
 /* Dataview task list specific styling */

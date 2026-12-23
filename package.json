@@ -1,6 +1,6 @@
 {
 	"name": "query-sidebar",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Display configurable Dataview queries in a sidebar view",
 	"main": "main.js",
 	"type": "module",
