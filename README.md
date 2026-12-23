@@ -1,0 +1,131 @@
+# Obsidian Task Sidebar
+
+Display configurable Dataview queries in a sidebar view.
+
+## Features
+
+- Display multiple Dataview queries in a dedicated sidebar view
+- Configure queries through settings interface
+- Enable/disable individual queries
+- Support for TASK, LIST, TABLE, and JavaScript queries
+- Automatic refresh when settings change
+- Persistent sidebar view across sessions
+
+## Requirements
+
+- Obsidian v0.15.0 or higher
+- [Dataview plugin](https://github.com/blacksmithgu/obsidian-dataview) installed and enabled
+
+## Installation
+
+### Manual Installation
+
+1. Download the latest release
+2. Extract the files to your vault's `.obsidian/plugins/query-sidebar/` directory
+3. Reload Obsidian
+4. Enable the plugin in Settings → Community Plugins
+
+### Development Installation
+
+1. Clone this repository into your vault's `.obsidian/plugins/` directory:
+   ```bash
+   cd /path/to/vault/.obsidian/plugins
+   git clone https://github.com/samiede/query-sidebar.git
+   cd query-sidebar
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Build the plugin:
+   ```bash
+   npm run dev
+   ```
+
+4. Reload Obsidian and enable the plugin
+
+## Usage
+
+### Opening the Sidebar
+
+- Click the list icon in the left ribbon
+- Use the command palette: "Open Task Sidebar"
+- The sidebar will appear in the right sidebar area
+
+### Configuring Queries
+
+1. Open Settings → Task Sidebar
+2. Add a new query or edit existing ones
+3. For each query, provide:
+   - **Name**: Display name for the query
+   - **Query**: Dataview query string (see examples below)
+   - **Enable/Disable**: Toggle to show/hide the query
+
+### Query Examples
+
+**Incomplete Tasks:**
+```
+TASK
+WHERE !completed
+```
+
+**Tasks Due Today:**
+```
+TASK
+WHERE !completed AND due = date(today)
+```
+
+**Files from a Folder:**
+```
+LIST
+FROM "Projects"
+```
+
+**Table of Recent Files:**
+```
+TABLE file.ctime as "Created", file.mtime as "Modified"
+FROM ""
+SORT file.mtime DESC
+LIMIT 10
+```
+
+**JavaScript Query:**
+```js
+dv.taskList(dv.pages().file.tasks.where(t => !t.completed))
+```
+
+## Development
+
+### Build Commands
+
+- `npm run dev` - Start development mode with watch
+- `npm run build` - Build for production
+- `npm run lint` - Run ESLint
+
+### Project Structure
+
+```
+ObsidianTaskSidebar/
+├── main.ts                    # Main plugin entry
+├── src/
+│   ├── TaskSidebarView.ts    # Custom view implementation
+│   ├── settings.ts           # Settings tab
+│   └── types.ts              # TypeScript definitions
+├── styles.css                # Plugin styles
+├── manifest.json             # Plugin metadata
+└── package.json              # Dependencies
+```
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT
+
+## Support
+
+If you encounter any issues or have feature requests, please [open an issue](https://github.com/samiede/query-sidebar/issues).

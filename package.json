@@ -1,0 +1,31 @@
+{
+	"name": "query-sidebar",
+	"version": "1.0.0",
+	"description": "Display configurable Dataview queries in a sidebar view",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "node esbuild.config.mjs production",
+		"lint": "eslint . --ext .ts"
+	},
+	"keywords": [
+		"obsidian",
+		"plugin",
+		"dataview",
+		"tasks",
+		"sidebar"
+	],
+	"author": "Sami Ede",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.10.0",
+		"@typescript-eslint/eslint-plugin": "^6.13.0",
+		"@typescript-eslint/parser": "^6.13.0",
+		"builtin-modules": "^5.0.0",
+		"esbuild": "0.25.5",
+		"eslint": "^8.54.0",
+		"obsidian": "latest",
+		"typescript": "5.8.3"
+	}
+}

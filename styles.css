@@ -1,0 +1,318 @@
+/* Task Sidebar Container */
+.task-sidebar-container {
+	padding: 10px;
+	overflow-y: auto;
+	height: 100%;
+}
+
+/* Query Section */
+.task-sidebar-query-section {
+	margin-bottom: 30px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.task-sidebar-query-section:last-child {
+	border-bottom: none;
+}
+
+/* Query Header */
+.task-sidebar-query-header {
+	margin: 0 0 10px 0;
+	padding: 8px 10px;
+	font-size: 1.1em;
+	font-weight: 600;
+	color: var(--text-normal);
+	border-bottom: 2px solid var(--background-modifier-border);
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+	border-radius: 4px 4px 0 0;
+}
+
+.task-sidebar-query-header:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-accent);
+}
+
+.task-sidebar-query-header:active {
+	background-color: var(--background-modifier-active-hover);
+}
+
+/* Collapse indicator */
+.task-sidebar-collapse-indicator {
+	display: inline-block;
+	font-size: 0.8em;
+	transition: transform 0.2s ease;
+	margin-right: 5px;
+}
+
+/* Collapsed state */
+.task-sidebar-query-section.is-collapsed .task-sidebar-query-header {
+	margin-bottom: 0;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Query Results */
+.task-sidebar-query-results {
+	padding: 10px 0;
+	overflow: hidden;
+	max-height: 10000px;
+	opacity: 1;
+	transition: max-height 0.3s ease-in-out, opacity 0.2s ease, padding 0.3s ease;
+}
+
+/* Smooth collapse animation */
+.task-sidebar-query-section.is-collapsed .task-sidebar-query-results {
+	max-height: 0 !important;
+	opacity: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	margin: 0 !important;
+}
+
+.task-sidebar-query-results ul {
+	margin: 0;
+	padding-left: 1.5em;
+}
+
+.task-sidebar-query-results li {
+	margin: 5px 0;
+	padding-left: 0;
+}
+
+/* Nested lists */
+.task-sidebar-query-results ul ul {
+	padding-left: 1.5em;
+	margin-top: 5px;
+}
+
+.task-sidebar-query-results table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 10px 0;
+}
+
+.task-sidebar-query-results th,
+.task-sidebar-query-results td {
+	padding: 5px;
+	text-align: left;
+	border: 1px solid var(--background-modifier-border);
+}
+
+.task-sidebar-query-results th {
+	background-color: var(--background-secondary);
+	font-weight: 600;
+}
+
+/* Error Messages */
+.task-sidebar-error {
+	padding: 10px;
+	background-color: var(--background-modifier-error);
+	border: 1px solid var(--background-modifier-error-hover);
+	border-radius: 5px;
+	color: var(--text-error);
+	margin: 10px 0;
+}
+
+.task-sidebar-error strong {
+	color: var(--text-error);
+}
+
+/* Info Messages */
+.task-sidebar-message {
+	padding: 20px;
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.task-sidebar-message p {
+	margin: 10px 0;
+}
+
+/* Settings Styles */
+.task-sidebar-query-setting {
+	border-top: 1px solid var(--background-modifier-border);
+	padding-top: 15px;
+	margin-top: 15px;
+}
+
+.task-sidebar-query-text {
+	margin-top: -10px;
+	padding-bottom: 10px;
+}
+
+.task-sidebar-query-text .setting-item-control {
+	flex-grow: 1;
+}
+
+.task-sidebar-divider {
+	border: none;
+	border-top: 1px solid var(--background-modifier-border);
+	margin: 20px 0;
+}
+
+/* Examples in settings */
+.setting-item-heading {
+	margin-top: 20px;
+	margin-bottom: 10px;
+	font-size: 1em;
+	font-weight: 600;
+	color: var(--text-muted);
+}
+
+.task-sidebar-examples {
+	background-color: var(--background-secondary);
+	padding: 15px;
+	border-radius: 5px;
+	margin: 10px 0 20px 0;
+}
+
+.task-sidebar-examples p {
+	margin: 10px 0 5px 0;
+	font-weight: 600;
+}
+
+.task-sidebar-examples pre {
+	background-color: var(--background-primary);
+	padding: 10px;
+	border-radius: 3px;
+	margin: 5px 0 15px 0;
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+	overflow-x: auto;
+}
+
+/* Task lists styling */
+.task-sidebar-query-results .task-list-item {
+	list-style-type: none;
+	margin-left: 0;
+	padding-left: 0;
+}
+
+.task-sidebar-query-results .task-list-item input[type="checkbox"] {
+	margin-right: 8px;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+/* Ensure dataview task lists render properly */
+.task-sidebar-query-results ul.contains-task-list {
+	padding-left: 0;
+	margin-left: 0;
+}
+
+.task-sidebar-query-results .contains-task-list > li {
+	list-style: none;
+	padding-left: 0;
+}
+
+/* Make sure checkboxes are visible and clickable */
+.task-sidebar-query-results input[type="checkbox"],
+.task-sidebar-query-results .task-list-item-checkbox,
+.task-sidebar-query-results .dataview.task-list-item-checkbox,
+.task-sidebar-query-results li[data-task] input[type="checkbox"],
+.task-sidebar-container input[type="checkbox"] {
+	/* Force visibility */
+	opacity: 1 !important;
+	visibility: visible !important;
+	display: inline-block !important;
+
+	/* Size and spacing */
+	width: 16px !important;
+	height: 16px !important;
+	min-width: 16px !important;
+	min-height: 16px !important;
+	margin-right: 8px !important;
+	margin-left: 0 !important;
+
+	/* Positioning */
+	position: relative !important;
+	vertical-align: middle !important;
+	flex-shrink: 0 !important;
+
+	/* Appearance */
+	appearance: auto !important;
+	-webkit-appearance: checkbox !important;
+	-moz-appearance: checkbox !important;
+
+	/* Interaction */
+	pointer-events: auto !important;
+	cursor: pointer !important;
+
+	/* Remove any transforms or filters */
+	transform: none !important;
+	filter: none !important;
+	clip-path: none !important;
+
+	/* Ensure it's not pushed off screen */
+	left: auto !important;
+	right: auto !important;
+	top: auto !important;
+	bottom: auto !important;
+}
+
+/* Override any Dataview hiding rules */
+.task-sidebar-query-results .dataview input[type="checkbox"] {
+	display: inline-block !important;
+	opacity: 1 !important;
+}
+
+/* Force list item to show checkbox */
+.task-sidebar-query-results li.task-list-item::before {
+	display: none !important;
+}
+
+/* Dataview task list specific styling */
+.task-sidebar-query-results .dataview.result-group {
+	margin-bottom: 15px;
+}
+
+.task-sidebar-query-results .dataview.result-group h4 {
+	margin-top: 10px;
+	margin-bottom: 5px;
+	font-size: 0.95em;
+	font-weight: 600;
+}
+
+/* Dataview table styling adjustments */
+.task-sidebar-query-results .dataview {
+	font-size: 0.9em;
+}
+
+.task-sidebar-query-results .dataview.table-view-table {
+	width: 100%;
+}
+
+/* Scrollbar styling */
+.task-sidebar-container::-webkit-scrollbar {
+	width: 8px;
+}
+
+.task-sidebar-container::-webkit-scrollbar-track {
+	background: var(--background-primary);
+}
+
+.task-sidebar-container::-webkit-scrollbar-thumb {
+	background: var(--background-modifier-border);
+	border-radius: 4px;
+}
+
+.task-sidebar-container::-webkit-scrollbar-thumb:hover {
+	background: var(--background-modifier-border-hover);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.task-sidebar-container {
+		padding: 5px;
+	}
+
+	.task-sidebar-query-header {
+		font-size: 1em;
+	}
+
+	.task-sidebar-query-results {
+		font-size: 0.9em;
+	}
+}
