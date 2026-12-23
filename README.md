@@ -24,12 +24,17 @@ Display configurable Dataview queries in a sidebar view.
 2. Search for "Query Sidebar"
 3. Install and enable it
 
-### Manual Installation
+### Manual Installation (no coding needed)
 
-1. Download the latest release
-2. Extract the files to your vault's `.obsidian/plugins/query-sidebar/` directory
-3. Reload Obsidian
-4. Enable the plugin in Settings → Community Plugins
+1. Go to the [latest release](https://github.com/samiede/query-sidebar/releases/latest) and download `query-sidebar-<version>.zip` (under **Assets**).
+2. Double-click the zip to unzip it. You'll get a folder called `query-sidebar`.
+3. In Obsidian, open Settings → Community plugins and click the folder icon next to "Installed plugins". This opens your vault's `plugins` folder.
+   - If you don't see a `plugins` folder, turn on Community plugins first, or create one.
+   - On a Mac, the `.obsidian` folder is hidden. Press `Cmd + Shift + .` in Finder to show hidden files.
+4. Move the `query-sidebar` folder into that `plugins` folder.
+5. Restart Obsidian, then open Settings → Community plugins and switch on **Query Sidebar**.
+
+Query Sidebar also needs the **Dataview** plugin (and optionally **Tasks**) installed and enabled.
 
 ### Development Installation
 
